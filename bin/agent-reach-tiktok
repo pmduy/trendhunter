@@ -1,0 +1,6 @@
+#!/bin/sh
+# agent-reach + TikTok channel. Runs inside Agent Reach's own Python (uv tool install).
+HERE="$(cd "$(dirname "$0")/.." && pwd)"
+PY="${AGENT_REACH_PYTHON:-$HOME/.local/share/uv/tools/agent-reach/bin/python}"
+[ -x "$PY" ] || { echo '{"ok": false, "error": {"code": "NEED_SETUP", "message": "Agent Reach not installed: uv tool install https://github.com/Panniantong/Agent-Reach/archive/refs/tags/v1.6.0.zip"}}'; exit 1; }
+PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}" exec "$PY" -m agent_reach_tiktok "$@"
